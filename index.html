@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Prediction</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>House Prediction System</h1>
+
+        <form action="/predict" method="POST">
+
+            <label>Area (sqft)</label>
+            <input type="number" name="Area_sqft"
+                   min="0" step="any" required>
+
+            <label>Bedrooms</label>
+            <input type="number" name="Bedrooms"
+                   min="0" step="1" required>
+
+            <label>Bathrooms</label>
+            <input type="number" name="Bathrooms"
+                   min="0" step="1" required>
+
+            <label>Age (years)</label>
+            <input type="number" name="Age_years"
+                   min="0" step="any" required>
+
+            <label>Parking</label>
+            <input type="number" name="Parking"
+                   min="0" step="1" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+            <h2>Prediction Result: {{ prediction }}</h2>
+        {% endif %}
+    </div>
+
+</body>
+</html>
